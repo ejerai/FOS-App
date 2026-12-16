@@ -1,0 +1,36 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html.is-loading { overflow: hidden; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, h4, h5, p { margin: 0; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+section[id] { scroll-margin-top: 84px; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+
+.container { width: min(var(--w-content), calc(100% - 48px)); margin-inline: auto; }
+.container--faq { width: min(var(--w-faq), calc(100% - 48px)); }
+.section { margin-top: 112px; }
+.ic { width: 1.1em; height: 1.1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ic.fill { fill: currentColor; stroke: none; }
+.is-muted { color: var(--accent-gray); }
+
+/* Judul bagian */
+.display-sans { margin: 18px auto 0; max-width: 20ch; text-align: center; font-family: var(--font-brand); font-weight: 700; font-size: clamp(2rem, 3.4vw + .6rem, 3rem); line-height: 1.08; letter-spacing: -.04em; }
+.display-serif { margin: 34px auto 0; max-width: 24ch; text-align: center; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: clamp(2rem, 3vw + 1rem, 3rem); line-height: 1.1; letter-spacing: -.02em; }
+.kicker { text-align: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.divider { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
+.divider::before, .divider::after { content: ""; height: 1px; background: var(--border); flex: 1; }
+
+/* Muncul saat scroll */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); transition-delay: var(--rd, 0s); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 560px) { .container, .container--faq { width: calc(100% - 32px); } .section { margin-top: 84px; } }

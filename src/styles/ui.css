@@ -1,0 +1,30 @@
+/* ---------- Tombol (gaya shadcn, bentuk mengikuti referensi) ---------- */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 44px; padding: 0 20px; border-radius: var(--r-md); border: 1px solid transparent; font-family: var(--font-sans); font-size: 15px; font-weight: 600; letter-spacing: -.005em; text-decoration: none; white-space: nowrap; cursor: pointer; overflow: hidden; isolation: isolate;
+  transition: translate var(--t-base) var(--ease-out), scale var(--t-fast) var(--ease-out), box-shadow var(--t-base) var(--ease-out), filter var(--t-base), background var(--t-base); }
+.btn .ic { width: 17px; height: 17px; transition: transform var(--t-base) var(--ease-spring); }
+.btn--sm { height: 39px; padding: 0 16px; font-size: 14px; border-radius: 9px; }
+.btn--lg { height: 44px; }
+.btn__shine { position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-120%); transition: transform .7s var(--ease-out); }
+.btn:hover .btn__shine { transform: translateX(120%); }
+.btn:hover { translate: 0 -1px; }
+.btn:hover .ic { transform: scale(1.12) rotate(-4deg); }
+.btn:active { translate: 0 0; scale: .98; }
+
+.btn--primary { color: #2a1d00; background: linear-gradient(180deg, #ffe27a 0%, #ffc72f 50%, #f5a900 100%); border-color: rgba(150, 95, 0, .45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(160, 90, 0, .3), 0 1px 2px rgba(120, 70, 0, .25), 0 14px 26px -8px rgba(245, 169, 0, .6); }
+.btn--primary:hover { filter: brightness(1.04); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -1px 0 rgba(160, 90, 0, .3), 0 1px 2px rgba(120, 70, 0, .25), 0 20px 32px -8px rgba(245, 169, 0, .72); }
+.btn--primary:active { box-shadow: inset 0 1px 2px rgba(120, 70, 0, .3), 0 6px 12px -6px rgba(245, 169, 0, .6); }
+
+.btn--secondary { color: var(--fg); background: linear-gradient(180deg, #fff, #f1f0ec); border-color: rgba(28, 31, 38, .1);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(28, 31, 38, .08), 0 10px 20px -10px rgba(28, 31, 38, .3); }
+.btn--secondary:hover { background: linear-gradient(180deg, #fff, #ecebe6); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(28, 31, 38, .08), 0 16px 26px -10px rgba(28, 31, 38, .38); }
+
+/* ---------- Badge ---------- */
+.badge { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 11.5px; font-weight: 600; border: 1px solid; }
+.badge--green { background: #e7f7ec; color: #15803d; border-color: #cdefd8; }
+
+/* ---------- Logo teks ---------- */
+.brand { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: var(--fg); transition: opacity var(--t-base); }
+.brand__mark { width: 32px; height: 32px; margin-left: -4px; overflow: visible; transition: transform .6s var(--ease-spring); }
+.brand__word { font-family: var(--font-brand); font-weight: 800; font-size: 19px; letter-spacing: -.035em; }
+.brand:hover .brand__mark { transform: rotate(72deg) scale(1.06); }
