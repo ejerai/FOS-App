@@ -25,5 +25,5 @@ export const footerView = (): string => html`
       <a class="brand brand--foot" href="#top" aria-label="FOS">${mark('brand__mark')}<span class="brand__word">FOS</span></a>
       ${cols.map(([h, links]) => html`<div class="footer__col"><h5>${h}</h5>${links.map(([t, u]) => `<a href="${u}">${t}</a>`)}</div>`)}
     </div>
-    <div class="footer__copy">&copy; ${site.year} FOS. Hak cipta dilindungi.</div>
+    <div class="footer__copy">&copy; ${site.year} FOS.</div>
   </footer>`;
