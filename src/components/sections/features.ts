@@ -18,7 +18,6 @@ export const featuresView = (): string => html`
     </div>
   </section>`;
 
-/** Hover/fokus kartu memutar demo-nya. Di layar sentuh (tanpa hover), demo diputar saat kartu terlihat. */
 export function initFeatures(): void {
   const cards = qsa<HTMLElement>('.card[data-feature]');
   const stops = new WeakMap<HTMLElement, Cancel>();
