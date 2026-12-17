@@ -6,7 +6,6 @@ const DOTS = [
   { x: -18.2, y: 25.1, c: '#8B5CF6' }, { x: -29.5, y: -9.6, c: '#F5A524' },
 ];
 
-/** Layar loading: hanya animasi logo (cincin tergambar, folder muncul, lima titik keluar dari folder). */
 export const loaderView = (): string => html`
   <div class="loader" id="loader" aria-hidden="true">
     <div class="loader__bg"></div>
@@ -20,53 +19,42 @@ export const loaderView = (): string => html`
     </svg>
   </div>`;
 
-const INTRO_MS = 2100;
-const FLIGHT_MS = 1100;
+const INTRO_MS = 2100;   // durasi
+const HOLD_MS = 280;     // jeda
+const LOGO_FADE_MS = 600;
+const BG_FADE_MS = 900;
 
-/** Setelah intro selesai: logo meluncur ke posisi di navigasi, latar memudar, lalu konten masuk bertahap. */
 export async function initLoader(): Promise<void> {
   const root = document.documentElement;
   const navMark = qs<SVGElement>('#navMark');
   const loader = qs('#loader');
   const skip = prefersReducedMotion() || new URLSearchParams(location.search).has('noloader');
 
-  const finish = (): void => {
-    loader.remove();
+  const reveal = (): void => {
     navMark.classList.add('is-in');
     root.classList.remove('is-loading');
     root.classList.add('is-ready');
   };
 
-  if (skip) { finish(); return; }
+  if (skip) { loader.remove(); reveal(); return; }
 
   window.scrollTo(0, 0);
-  const failsafe = window.setTimeout(finish, 7000);
-  await wait(INTRO_MS);
+  const failsafe = window.setTimeout(() => { loader.remove(); reveal(); }, 7000);
+  await wait(INTRO_MS + HOLD_MS);
 
   const logo = qs<SVGElement>('.loader__logo', loader);
   const bg = qs('.loader__bg', loader);
-  const a = logo.getBoundingClientRect();
-  const b = navMark.getBoundingClientRect();
-  const dx = b.left + b.width / 2 - (a.left + a.width / 2);
-  const dy = b.top + b.height / 2 - (a.top + a.height / 2);
-  const s = b.width / a.width;
+  const ease = 'cubic-bezier(.4, 0, .2, 1)';
 
-  root.classList.add('is-ready');
-  root.classList.remove('is-loading');
-
-  bg.animate([{ opacity: 1, backdropFilter: 'blur(0px)' }, { opacity: 0, backdropFilter: 'blur(14px)' }], { duration: 900, delay: 180, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
-  const flight = logo.animate(
-    [
-      { transform: 'translate3d(0,0,0) scale(1)' },
-      { transform: 'translate3d(0,-6px,0) scale(1.08)', offset: 0.16 },
-      { transform: `translate3d(${dx}px,${dy}px,0) scale(${s * 1.12})`, offset: 0.86 },
-      { transform: `translate3d(${dx}px,${dy}px,0) scale(${s})` },
-    ],
-    { duration: FLIGHT_MS, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'forwards' },
+  logo.animate(
+    [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.06)' }],
+    { duration: LOGO_FADE_MS, easing: ease, fill: 'forwards' },
   );
-  await flight.finished.catch(() => undefined);
+  await wait(LOGO_FADE_MS * 0.45);
+
+  reveal();
+  const fade = bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: BG_FADE_MS, easing: ease, fill: 'forwards' });
+  await fade.finished.catch(() => undefined);
   clearTimeout(failsafe);
-  navMark.classList.add('is-in');
-  await wait(60);
   loader.remove();
 }
