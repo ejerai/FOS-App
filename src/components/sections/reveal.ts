@@ -1,6 +1,5 @@
 import { prefersReducedMotion, qsa } from '../../lib/dom';
 
-/** Elemen .reveal muncul halus saat masuk layar. */
 export function initReveal(): void {
   const els = qsa('.reveal');
   if (prefersReducedMotion() || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }

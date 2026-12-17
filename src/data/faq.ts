@@ -1,6 +1,5 @@
 import type { FaqItem } from '../types';
 
-/** EDIT jawaban sesuai kebijakan dan spesifikasi resmi FOS. */
 export const faq: FaqItem[] = [
   { question: 'Apa itu FOS?',
     answer: 'FOS adalah aplikasi Windows untuk mengompres gambar, PDF, Word, Excel, dan video, mengonversi format gambar, serta mengubah gambar menjadi PDF. Semuanya bisa diakses lewat menu melingkar dengan Alt + klik.' },
