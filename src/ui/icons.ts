@@ -1,6 +1,5 @@
 import type { FileKind } from '../types';
 
-/** Ikon bergaya garis (24x24). Kunci dipakai sebagai `#i-<kunci>`. */
 const STROKE_ICONS: Record<string, string> = {
   chev: 'M6 9l6 6 6-6',
   'chev-r': 'M9 6l6 6-6 6',
@@ -58,7 +57,6 @@ const markBody = (ring: string): string => `
   <circle cx="18.2" cy="25.1" r="6.5" fill="#1E9E5A"/><circle cx="-18.2" cy="25.1" r="6.5" fill="#8B5CF6"/>
   <circle cx="-29.5" cy="-9.6" r="6.5" fill="#F5A524"/>`;
 
-/** Sprite SVG tersembunyi yang berisi gradien, logo, ikon tipe file, dan ikon UI. */
 export function sprite(): string {
   const strokes = Object.entries(STROKE_ICONS)
     .map(([id, d]) => `<symbol id="i-${id}" viewBox="0 0 24 24"><path d="${d}"/></symbol>`)

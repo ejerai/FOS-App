@@ -10,7 +10,6 @@ interface ButtonOptions {
   className?: string;
 }
 
-/** Tombol bergaya shadcn: satu fungsi untuk <a> dan <button>. */
 export function button({ label, variant = 'primary', size = 'md', href, icon, attrs = '', className = '' }: ButtonOptions): string {
   const cls = `btn btn--${variant} btn--${size} ${className}`.trim();
   const inner = html`${icon}<span class="btn__label">${label}</span><span class="btn__shine" aria-hidden="true"></span>`;

@@ -9,7 +9,6 @@ export interface Feature {
   title: string;
   description: string;
   tone: Tone;
-  /** HTML visual (mini UI) yang ditampilkan di dalam kartu. */
   visual: string;
 }
 

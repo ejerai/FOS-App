@@ -7,7 +7,6 @@ interface CountOptions {
   duration?: number;
 }
 
-/** Animasikan angka dari `from` ke `to`; `render` menerima nilai berjalan. Mengembalikan fungsi pembatal. */
 export function countTo(from: number, to: number, render: (value: number) => void, { delay = 0, duration = 1000 }: CountOptions = {}): Cancel {
   let raf = 0;
   let timer = 0;
@@ -27,7 +26,6 @@ export function countTo(from: number, to: number, render: (value: number) => voi
   };
 }
 
-/** Format ukuran file dari KB ke teks Indonesia, mis. 4300 -> "4,2 MB", 780 -> "780 KB". */
 export function formatSize(kb: number): string {
   if (kb >= 1024) {
     const mb = kb / 1024;
