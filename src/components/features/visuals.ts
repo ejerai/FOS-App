@@ -3,7 +3,6 @@ import { formatSize } from '../../lib/motion';
 import { fileIcon, icon, mark } from '../../ui/icons';
 import type { FileKind } from '../../types';
 
-/** Satu baris "ukuran berkurang": dipakai kartu gambar dan dokumen. Angka dalam KB. */
 interface SizeRow {
   name: string;
   from: number;

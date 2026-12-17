@@ -4,7 +4,6 @@ import type { DemoId } from '../../types';
 
 type Player = (root: HTMLElement) => Cancel[];
 
-/** Hitung mundur setiap elemen [data-size] dari ukuran awal ke ukuran akhir (KB). */
 const countSizes = (root: HTMLElement, delay = 280, step = 190, duration = 1300): Cancel[] =>
   qsa<HTMLElement>('[data-size]', root).map((el, i) =>
     countTo(Number(el.dataset.from), Number(el.dataset.to), (v) => { el.textContent = formatSize(v); }, { delay: delay + i * step, duration }),
@@ -24,7 +23,6 @@ const players: Record<DemoId, Player> = {
   radial: () => [],
 };
 
-/** Mulai animasi demo sebuah kartu. Hasilnya: fungsi untuk menghentikan dan mengembalikan teks ke keadaan awal. */
 export function startDemo(card: HTMLElement, id: DemoId): Cancel {
   const cancels = players[id](card);
   return () => {

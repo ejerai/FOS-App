@@ -11,7 +11,6 @@ import { faqView, initFaq } from './components/sections/faq';
 import { ctaView, footerView } from './components/sections/footer';
 import { initReveal } from './components/sections/reveal';
 
-/** Render semua bagian lalu pasang perilakunya. Urutan di sini = urutan di halaman. */
 export function createApp(root: HTMLElement): void {
   root.innerHTML = [
     sprite(), loaderView(), navView(),
