@@ -15,7 +15,6 @@ export const faqView = (): string => html`
     </div>
   </section>`;
 
-/** Akordeon: satu terbuka dalam satu waktu; tinggi dianimasikan lewat grid-template-rows. */
 export function initFaq(): void {
   const items = qsa('.faq__item');
   items.forEach((item) => {
