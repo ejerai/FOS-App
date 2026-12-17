@@ -1,4 +1,3 @@
-/** Ambil satu elemen; lempar error jelas jika tidak ada (lebih mudah dilacak saat development). */
 export function qs<T extends Element = HTMLElement>(selector: string, root: ParentNode = document): T {
   const el = root.querySelector<T>(selector);
   if (!el) throw new Error(`Elemen tidak ditemukan: ${selector}`);
