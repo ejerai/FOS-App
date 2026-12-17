@@ -92,7 +92,6 @@ export const explorerView = (): string => html`
     </div>
   </div>`;
 
-/** Skala mockup 1024px mengikuti lebar kontainernya. */
 export function initExplorer(): void {
   const frame = qs('#xpFrame');
   const fit = (): void => { frame.style.setProperty('--xp-scale', String(frame.clientWidth / 1024)); };
