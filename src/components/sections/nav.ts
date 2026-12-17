@@ -15,7 +15,6 @@ export const navView = (): string => html`
     </div>
   </header>`;
 
-/** Tombol unduh langsung muncul (naik dari bawah) begitu pengguna mulai scroll. */
 export function initNav(): void {
   const nav = qs('#nav');
   let ticking = false;
