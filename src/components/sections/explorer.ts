@@ -44,7 +44,6 @@ const rowView = (r: Row): string => html`
 
 const cmd = (name: string, label?: string): string => html`<span class="xp-cmd">${icon(name)}${label && `<span>${label}</span>`}</span>`;
 
-/** Mockup File Explorer Windows 11 (mode terang) dengan demo Alt + klik berulang. */
 export const explorerView = (): string => html`
   <div class="xp-frame" id="xpFrame">
     <div class="xp" id="xp" aria-hidden="true">
