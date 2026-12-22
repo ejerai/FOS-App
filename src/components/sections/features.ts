@@ -6,9 +6,9 @@ import type { DemoId } from '../../types';
 import type { Cancel } from '../../lib/motion';
 
 export const featuresView = (): string => html`
-  <section id="fitur" class="section container">
-    <div class="divider reveal"><span>Fitur</span></div>
-    <h2 class="display-serif reveal">Alat yang dirancang agar setiap file jadi lebih ringan.</h2>
+  <section id="features" class="section container">
+    <div class="divider reveal"><span>Features</span></div>
+    <h2 class="display-serif reveal">Tools designed to make every file lighter.</h2>
     <div class="cards" id="cards">
       ${features.map((f, i) => html`
         <article class="card reveal" data-feature="${f.id}" tabindex="0" style="--rd:${(i % 2) * 0.08}s">
@@ -18,6 +18,7 @@ export const featuresView = (): string => html`
     </div>
   </section>`;
 
+/** Hover/fokus kartu memutar demo-nya. Di layar sentuh (tanpa hover), demo diputar saat kartu terlihat. */
 export function initFeatures(): void {
   const cards = qsa<HTMLElement>('.card[data-feature]');
   const stops = new WeakMap<HTMLElement, Cancel>();

@@ -1,16 +1,17 @@
 import type { FaqItem } from '../types';
 
+/** EDIT the answers to match FOS's official policies and specifications. */
 export const faq: FaqItem[] = [
-  { question: 'Apa itu FOS?',
-    answer: 'FOS adalah aplikasi Windows untuk mengompres gambar, PDF, Word, Excel, dan video, mengonversi format gambar, serta mengubah gambar menjadi PDF. Semuanya bisa diakses lewat menu melingkar dengan Alt + klik.' },
-  { question: 'Format apa saja yang didukung?',
-    answer: 'Gambar (JPG, PNG, WebP), PDF, Word, Excel, dan video. Lihat tabel di bagian Format untuk aksi yang tersedia pada tiap jenis file.' },
-  { question: 'Bagaimana cara memakai menu melingkar?',
-    answer: 'Tahan tombol Alt lalu klik file. Menu melingkar muncul di posisi kursor dan kamu tinggal memilih aksinya: Kompres, Konversi, atau Ke PDF.' },
-  { question: 'Apakah file saya aman?',
-    answer: 'FOS berjalan sebagai aplikasi di komputermu. Rincian penanganan data akan dijelaskan di Kebijakan Privasi.' },
-  { question: 'Versi Windows apa yang dibutuhkan?',
-    answer: 'FOS dirancang untuk Windows 10 dan Windows 11. Persyaratan lengkap akan dicantumkan di halaman unduhan.' },
-  { question: 'Berapa harga FOS?',
-    answer: 'FOS saat ini dalam tahap beta. Informasi harga akan diumumkan sebelum rilis resmi.' },
+  { question: 'What is FOS?',
+    answer: 'FOS is a Windows app that compresses images, PDF, Word, Excel, and video files, converts image formats, and turns images into PDFs. Everything is available from a radial menu with Alt + click.' },
+  { question: 'Which formats are supported?',
+    answer: 'Images (JPG, PNG, WebP), PDF, Word, Excel, and video. See the Formats table for the actions available for each file type.' },
+  { question: 'How do I use the radial menu?',
+    answer: 'Hold Alt and click a file. The radial menu appears at your cursor and you simply pick an action: Compress, Convert, or To PDF.' },
+  { question: 'Are my files safe?',
+    answer: 'FOS runs as an app on your computer. Details about how data is handled are explained in the Privacy Policy.' },
+  { question: 'Which version of Windows do I need?',
+    answer: 'FOS is designed for Windows 10 and Windows 11. Full requirements will be listed on the download page.' },
+  { question: 'How much does FOS cost?',
+    answer: 'FOS is currently in beta. Pricing will be announced before the official release.' },
 ];

@@ -3,17 +3,17 @@ import type { FileKind, Persona, Step } from '../types';
 export const marqueeItems: { kind: FileKind; label: string }[] = [
   { kind: 'img', label: 'JPG' }, { kind: 'img', label: 'PNG' }, { kind: 'img', label: 'WebP' },
   { kind: 'pdf', label: 'PDF' }, { kind: 'doc', label: 'Word' }, { kind: 'xls', label: 'Excel' },
-  { kind: 'vid', label: 'Video' }, { kind: 'img', label: 'Gambar ke PDF' },
+  { kind: 'vid', label: 'Video' }, { kind: 'img', label: 'Images to PDF' },
 ];
 
 export const steps: Step[] = [
-  { title: 'Alt + klik file', description: 'Tahan Alt lalu klik file gambar, PDF, Word, Excel, atau video di mana saja.' },
-  { title: 'Pilih dari menu', description: 'Menu melingkar muncul di kursor. Pilih Kompres, Konversi, atau Ke PDF.' },
-  { title: 'Selesai', description: 'Hasilnya tersimpan dan siap dikirim. Tidak perlu membuka aplikasi lain.' },
+  { title: 'Alt + click a file', description: 'Hold Alt and click an image, PDF, Word, Excel, or video file anywhere.' },
+  { title: 'Pick from the menu', description: 'The radial menu appears at your cursor. Choose Compress, Convert, or To PDF.' },
+  { title: 'Done', description: 'The result is saved and ready to send. No need to open another app.' },
 ];
 
 export const personas: Persona[] = [
-  { title: 'Mahasiswa', emoji: '\uD83C\uDF93', tint: '#FFF4CC', description: 'Kirim tugas, laporan, dan presentasi tanpa kena batas ukuran lampiran.' },
-  { title: 'Kreator & freelancer', emoji: '\uD83C\uDFA8', tint: '#E8DEFF', description: 'Ringankan foto, desain, dan video sebelum dikirim ke klien atau diunggah.' },
-  { title: 'Tim kantor', emoji: '\uD83D\uDCBC', tint: '#D5F3E0', description: 'Rapikan kiriman PDF, Word, dan Excel yang beratnya mengganggu email.' },
+  { title: 'Students', emoji: '\uD83C\uDF93', tint: '#FFF4CC', description: 'Send assignments, reports, and slides without hitting attachment size limits.' },
+  { title: 'Creators & freelancers', emoji: '\uD83C\uDFA8', tint: '#E8DEFF', description: 'Lighten photos, designs, and videos before sending them to clients or uploading.' },
+  { title: 'Office teams', emoji: '\uD83D\uDCBC', tint: '#D5F3E0', description: 'Tidy up PDF, Word, and Excel files that are too heavy for email.' },
 ];

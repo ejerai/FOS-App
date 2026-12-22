@@ -5,7 +5,7 @@ import { faq } from '../../data/faq';
 
 export const faqView = (): string => html`
   <section id="faq" class="section container container--faq">
-    <h2 class="faq__title reveal">Pertanyaan yang sering diajukan</h2>
+    <h2 class="faq__title reveal">Frequently asked questions</h2>
     <div class="faq reveal" id="faq">
       ${faq.map((f, i) => html`
         <div class="faq__item">
@@ -15,6 +15,7 @@ export const faqView = (): string => html`
     </div>
   </section>`;
 
+/** Akordeon: satu terbuka dalam satu waktu; tinggi dianimasikan lewat grid-template-rows. */
 export function initFaq(): void {
   const items = qsa('.faq__item');
   items.forEach((item) => {

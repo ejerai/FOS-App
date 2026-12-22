@@ -16,19 +16,20 @@ const players: Record<DemoId, Player> = {
   ],
   'convert-format': () => [],
   'image-to-pdf': (root) => [
-    countTo(0, 3, (v) => { qs('[data-pages]', root).textContent = `${Math.round(v)} halaman`; }, { delay: 700, duration: 700 }),
+    countTo(0, 3, (v) => { qs('[data-pages]', root).textContent = `${Math.round(v)} pages`; }, { delay: 700, duration: 700 }),
   ],
   documents: (root) => countSizes(root, 250, 220, 1400),
   video: (root) => countSizes(root, 500, 0, 2200),
   radial: () => [],
 };
 
+/** Mulai animasi demo sebuah kartu. Hasilnya: fungsi untuk menghentikan dan mengembalikan teks ke keadaan awal. */
 export function startDemo(card: HTMLElement, id: DemoId): Cancel {
   const cancels = players[id](card);
   return () => {
     cancels.forEach((c) => c());
     qsa<HTMLElement>('[data-size]', card).forEach((el) => { el.textContent = el.dataset.rest ?? el.textContent; });
     qsa<HTMLElement>('[data-quality]', card).forEach((el) => { el.textContent = '100%'; });
-    qsa<HTMLElement>('[data-pages]', card).forEach((el) => { el.textContent = '3 halaman'; });
+    qsa<HTMLElement>('[data-pages]', card).forEach((el) => { el.textContent = '3 pages'; });
   };
 }

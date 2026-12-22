@@ -74,7 +74,6 @@
 
 /* ---------- Elemen lain meredup saat satu di-hover (hanya perangkat dengan hover) ---------- */
 @media (hover: hover) {
-  .nav__links:has(.nav__link:hover) .nav__link:not(:hover),
   .steps:has(.step:hover) .step:not(:hover),
   .personas:has(.persona:hover) .persona:not(:hover),
   .marquee__track:has(.chip:hover) .chip:not(:hover),

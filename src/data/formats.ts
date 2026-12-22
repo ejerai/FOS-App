@@ -1,24 +1,24 @@
 import type { FormatTab } from '../types';
 
-const yes = (text = 'Ya') => ({ text, yes: true });
+const yes = (text = 'Yes') => ({ text, yes: true });
 const no = { text: '\u2014' };
 
 export const formats: FormatTab[] = [
-  { id: 'img', label: 'Gambar', icon: 'img', columns: ['Format', 'Kompres', 'Konversi', 'Ke PDF'],
+  { id: 'img', label: 'Images', icon: 'img', columns: ['Format', 'Compress', 'Convert', 'To PDF'],
     rows: [
       [{ text: 'JPG' }, yes(), yes('PNG, WebP'), yes()],
       [{ text: 'PNG' }, yes(), yes('JPG, WebP'), yes()],
       [{ text: 'WebP' }, yes(), yes('JPG, PNG'), yes()],
     ] },
-  { id: 'pdf', label: 'PDF', icon: 'pdf', columns: ['Format', 'Kompres', 'Catatan'],
+  { id: 'pdf', label: 'PDF', icon: 'pdf', columns: ['Format', 'Compress', 'Notes'],
     rows: [
-      [{ text: 'PDF' }, yes(), { text: 'Perkecil ukuran PDF agar mudah dikirim.' }],
-      [{ text: 'Gambar \u2192 PDF' }, no, { text: 'Buat PDF dari satu atau banyak gambar (lihat tab Gambar).' }],
+      [{ text: 'PDF' }, yes(), { text: 'Reduce PDF size so it is easy to send.' }],
+      [{ text: 'Images \u2192 PDF' }, no, { text: 'Create a PDF from one or many images (see the Images tab).' }],
     ] },
-  { id: 'doc', label: 'Word', icon: 'doc', columns: ['Format', 'Kompres', 'Catatan'],
-    rows: [[{ text: 'Word (DOCX)' }, yes(), { text: 'Perkecil dokumen yang penuh gambar.' }]] },
-  { id: 'xls', label: 'Excel', icon: 'xls', columns: ['Format', 'Kompres', 'Catatan'],
-    rows: [[{ text: 'Excel (XLSX)' }, yes(), { text: 'Perkecil spreadsheet yang berat.' }]] },
-  { id: 'vid', label: 'Video', icon: 'vid', columns: ['Jenis', 'Kompres', 'Preset'],
-    rows: [[{ text: 'Video' }, yes(), { text: 'Ringan, Seimbang, Kualitas' }]] },
+  { id: 'doc', label: 'Word', icon: 'doc', columns: ['Format', 'Compress', 'Notes'],
+    rows: [[{ text: 'Word (DOCX)' }, yes(), { text: 'Shrink documents full of images.' }]] },
+  { id: 'xls', label: 'Excel', icon: 'xls', columns: ['Format', 'Compress', 'Notes'],
+    rows: [[{ text: 'Excel (XLSX)' }, yes(), { text: 'Shrink heavy spreadsheets.' }]] },
+  { id: 'vid', label: 'Video', icon: 'vid', columns: ['Type', 'Compress', 'Presets'],
+    rows: [[{ text: 'Video' }, yes(), { text: 'Light, Balanced, Quality' }]] },
 ];

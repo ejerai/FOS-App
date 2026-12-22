@@ -9,6 +9,7 @@ export interface Feature {
   title: string;
   description: string;
   tone: Tone;
+  /** HTML visual (mini UI) yang ditampilkan di dalam kartu. */
   visual: string;
 }
 
@@ -40,4 +41,20 @@ export interface Persona {
 export interface Step {
   title: string;
   description: string;
+}
+
+/** Legal page content: each section holds paragraphs (p) and/or lists (ul). */
+export type LegalBlock = { p: string } | { ul: string[] };
+
+export interface LegalSection {
+  id: string;
+  title: string;
+  blocks: LegalBlock[];
+}
+
+export interface LegalDoc {
+  id: 'privacy' | 'terms';
+  title: string;
+  intro: string;
+  sections: LegalSection[];
 }

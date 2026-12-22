@@ -7,6 +7,7 @@ interface CountOptions {
   duration?: number;
 }
 
+/** Animasikan angka dari `from` ke `to`; `render` menerima nilai berjalan. Mengembalikan fungsi pembatal. */
 export function countTo(from: number, to: number, render: (value: number) => void, { delay = 0, duration = 1000 }: CountOptions = {}): Cancel {
   let raf = 0;
   let timer = 0;
@@ -29,7 +30,7 @@ export function countTo(from: number, to: number, render: (value: number) => voi
 export function formatSize(kb: number): string {
   if (kb >= 1024) {
     const mb = kb / 1024;
-    return mb >= 100 ? `${Math.round(mb)} MB` : `${mb.toFixed(1).replace('.', ',')} MB`;
+    return mb >= 100 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
   }
   return `${Math.round(kb)} KB`;
 }
